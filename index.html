@@ -67,9 +67,9 @@
     line-height:.86;
     letter-spacing:-.02em;
   }
-  h1.name .line1{display:block; font-size:clamp(3.4rem, 13.5vw, 10.5rem)}
-  h1.name .line2{display:block; font-size:clamp(3.4rem, 13.5vw, 10.5rem); color:var(--paper); -webkit-text-stroke:2.5px var(--ink); text-stroke:2.5px var(--ink)}
-  h1.name .line3{display:block; font-size:clamp(3.4rem, 13.5vw, 10.5rem)}
+  h1.name .line1{display:block; font-size:clamp(2rem, 8vw, 6.3rem)}
+  h1.name .line2{display:block; font-size:clamp(2rem, 8vw, 6.3rem); color:var(--paper); -webkit-text-stroke:2px var(--ink); text-stroke:2px var(--ink)}
+  h1.name .line3{display:block; font-size:clamp(2rem, 8vw, 6.3rem)}
   h1.name .amp{color:var(--accent); -webkit-text-stroke:0}
   @media(max-width:520px){
     h1.name .line2{-webkit-text-stroke:1.6px var(--ink)}
@@ -78,17 +78,13 @@
     display:grid; gap:20px; padding:26px 0 30px;
   }
   @media(min-width:820px){
-    .masthead-bottom{grid-template-columns:110px 1.4fr 1fr; gap:32px; align-items:start}
+    .masthead-bottom{grid-template-columns:180px 1fr; gap:32px; align-items:start}
   }
-  .monogram{
-    width:96px; height:96px; flex:none;
-    background:var(--ink); color:var(--paper);
-    display:flex; align-items:center; justify-content:center;
-    font-weight:900; font-stretch:120%; font-size:2rem; letter-spacing:-.03em; line-height:1;
-    position:relative;
+  .profile-photo{
+    width:180px; max-width:60vw; height:auto; display:block;
+    border:2px solid var(--accent);
+    background:var(--paper-2);
   }
-  .monogram::after{content:""; position:absolute; right:-10px; bottom:-10px; width:22px; height:22px; background:var(--accent)}
-  .monogram span em{font-style:normal; color:var(--accent)}
   .role{
     font-size:clamp(1.35rem, 2.6vw, 1.9rem);
     line-height:1.25; font-weight:650; letter-spacing:-.01em; margin:0;
@@ -188,11 +184,6 @@
 
 <header class="masthead">
   <div class="wrap">
-    <div class="masthead-eyebrow">
-      <span class="mono">Solo Builder: <strong>Indonesia</strong></span>
-      <span class="mono">Web3 · AI Agents · Games · Film</span>
-    </div>
-
     <h1 class="name" aria-label="Ajeng Ayu Kusuma Wardani">
       <span class="line1">Ajeng Ayu</span>
       <span class="line2">Kusuma</span>
@@ -200,14 +191,8 @@
     </h1>
 
     <div class="masthead-bottom">
-      <div class="monogram" aria-hidden="true"><span>A<em>K</em></span></div>
+      <img class="profile-photo" src="profile.jpg" alt="Ajeng Ayu Kusuma Wardani" />
       <p class="role">Solo builder from Indonesia, working across <span class="accent-word">Web3, AI agents, games, and film</span>, designing and building <mark>end to end, on my own</mark>.</p>
-      <dl class="masthead-meta">
-        <div class="meta-row"><dt>Based in</dt><dd>Indonesia</dd></div>
-        <div class="meta-row"><dt>Age</dt><dd>19</dd></div>
-        <div class="meta-row"><dt>Working style</dt><dd>Solo - end to end</dd></div>
-        <div class="meta-row"><dt>Focus</dt><dd>Web3 · AI · Games · Film</dd></div>
-      </dl>
     </div>
   </div>
 </header>
@@ -223,15 +208,7 @@
 
     <div class="profile-grid">
       <div class="reveal">
-        <p class="profile-lead">I’m <strong>Ajeng</strong>, a solo builder from Indonesia who designs, builds, and ships complete work on my own. I like taking an idea from the first sketch to a finished thing people can actually open and use.</p>
-        <p>I work independently, end to end: planning, design, building, and finishing touches are all mine. My interests sit where technology and creativity meet: autonomous agents, on-chain systems, playful daily games, and AI-made film.</p>
-
-        <ul class="focus-list" aria-label="Focus areas">
-          <li><span class="num">a.</span><span class="label">AI Agents</span><span class="desc">Autonomous agents for payments, auctions &amp; trading</span></li>
-          <li><span class="num">b.</span><span class="label">Web3</span><span class="desc">Escrow, vesting, referrals &amp; rollup infrastructure</span></li>
-          <li><span class="num">c.</span><span class="label">Games</span><span class="desc">Daily games built for community platforms</span></li>
-          <li><span class="num">d.</span><span class="label">Film</span><span class="desc">AI short films and creative storytelling</span></li>
-        </ul>
+        <p class="profile-lead">I’m <strong>Ajeng</strong>, a solo builder from Indonesia who designs, builds, and ships complete work on my own. My interests sit where technology and creativity meet: autonomous agents, on-chain systems, daily games, and AI-made film.</p>
       </div>
 
       <div class="handles-box reveal" id="contact" aria-label="Public handles">
@@ -272,7 +249,6 @@
   <section id="platforms" class="platforms reveal" aria-labelledby="platforms-title">
     <div class="platforms-inner">
       <h2 id="platforms-title">My profiles</h2>
-      <p>Find me on these platforms, this page is the single address to put on any profile.</p>
       <div class="platform-grid">
         <a class="platform-cell" href="https://devpost.com" target="_blank" rel="noopener"><span><span class="platform-name">Devpost</span><span class="platform-url">devpost.com</span></span><span class="platform-arrow">↗</span></a>
         <a class="platform-cell" href="https://dorahacks.io" target="_blank" rel="noopener"><span><span class="platform-name">DoraHacks</span><span class="platform-url">dorahacks.io</span></span><span class="platform-arrow">↗</span></a>
@@ -286,34 +262,6 @@
   </section>
 
   <footer>
-    <div class="footer-grid">
-      <div>
-        <p class="footer-name">Ajeng Ayu<br>Kusuma Wardani</p>
-        <p>Solo builder from Indonesia: Web3, AI agents, games, and film.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Handles</h4>
-        <ul>
-          <li><a href="https://github.com/Ajengayukusu" target="_blank" rel="noopener">GitHub - Ajengayukusu ↗</a></li>
-          <li><a href="https://x.com/06ajengayuKusu1" target="_blank" rel="noopener">X - @06ajengayuKusu1 ↗</a></li>
-          <li><a href="https://www.instagram.com/ajengayukusu" target="_blank" rel="noopener">Instagram - @ajengayukusu ↗</a></li>
-          <li><a href="https://t.me/Eltobrutt" target="_blank" rel="noopener">Telegram - @Eltobrutt ↗</a></li>
-          <li><span>Discord - rhymepaysyo</span></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Profiles</h4>
-        <ul>
-          <li><a href="https://devpost.com" target="_blank" rel="noopener">Devpost ↗</a></li>
-          <li><a href="https://dorahacks.io" target="_blank" rel="noopener">DoraHacks ↗</a></li>
-          <li><a href="https://github.com/Ajengayukusu" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="https://build.qorechain.io" target="_blank" rel="noopener">QoreChain Fest ↗</a></li>
-          <li><a href="https://www.raptors.dev" target="_blank" rel="noopener">Hackathon Raptors ↗</a></li>
-          <li><a href="https://contra.com" target="_blank" rel="noopener">Contra ↗</a></li>
-          <li><a href="https://www.encode.club" target="_blank" rel="noopener">Encode Club ↗</a></li>
-        </ul>
-      </div>
-    </div>
     <div class="footer-bottom">
       <span class="mono">© Ajeng Ayu Kusuma Wardani, Indonesia</span>
       <span class="mono">Personal Profile</span>
