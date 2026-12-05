@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Ajeng Ayu Kusuma Wardani, solo builder from Indonesia. Personal profile, background, and public handles." />
+<link rel="icon" href="data:," />
+<title>Ajeng Ayu Kusuma Wardani: Personal Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#12100D;
+    --paper-2:#221D16;
+    --ink:#F5EFE4;
+    --ink-soft:#CFC6B2;
+    --muted:#A79E8E;
+    --line:#F5EFE4;
+    --line-soft:#2A251E;
+    --accent:#D9A441;
+    --accent-bright:#E8BC5E;
+    --accent-ink:#12100D;
+    --sage:#8B9B7C;
+    --sage-light:#242E1E;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--accent); color:#12100D}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  @media(min-width:768px){ .wrap{padding:0 32px} }
+
+  .mono{font-family:"IBM Plex Mono", monospace; text-transform:uppercase; letter-spacing:.08em; font-size:.72rem; font-weight:500}
+
+  /* TOP STRIP */
+  .topstrip{
+    padding:14px 0;
+  }
+  .topstrip-inner{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between}
+  .topstrip .dot{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+  .topstrip nav{display:flex; flex-wrap:wrap; gap:4px 18px}
+  .topstrip nav a{text-decoration:none; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; padding:10px 2px; display:inline-flex; align-items:center; min-height:36px}
+  .topstrip nav a:hover{color:var(--accent-bright); text-decoration:underline; text-underline-offset:4px}
+
+  /* MASTHEAD */
+  .masthead{padding:36px 0 8px}
+  .masthead-eyebrow{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px}
+  .masthead-eyebrow .mono{color:var(--muted)}
+  .masthead-eyebrow .mono strong{color:var(--ink); font-weight:600}
+  h1.name{
+    margin:0;
+    font-weight:900;
+    font-stretch:118%;
+    text-transform:uppercase;
+    line-height:.86;
+    letter-spacing:-.02em;
+  }
+  h1.name .line1{display:block; font-size:clamp(3.4rem, 13.5vw, 10.5rem)}
+  h1.name .line2{display:block; font-size:clamp(3.4rem, 13.5vw, 10.5rem); color:var(--paper); -webkit-text-stroke:2.5px var(--ink); text-stroke:2.5px var(--ink)}
+  h1.name .line3{display:block; font-size:clamp(3.4rem, 13.5vw, 10.5rem)}
+  h1.name .amp{color:var(--accent); -webkit-text-stroke:0}
+  @media(max-width:520px){
+    h1.name .line2{-webkit-text-stroke:1.6px var(--ink)}
+  }
+  .masthead-bottom{
+    display:grid; gap:20px; padding:26px 0 30px;
+  }
+  @media(min-width:820px){
+    .masthead-bottom{grid-template-columns:110px 1.4fr 1fr; gap:32px; align-items:start}
+  }
+  .monogram{
+    width:96px; height:96px; flex:none;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-stretch:120%; font-size:2rem; letter-spacing:-.03em; line-height:1;
+    position:relative;
+  }
+  .monogram::after{content:""; position:absolute; right:-10px; bottom:-10px; width:22px; height:22px; background:var(--accent)}
+  .monogram span em{font-style:normal; color:var(--accent)}
+  .role{
+    font-size:clamp(1.35rem, 2.6vw, 1.9rem);
+    line-height:1.25; font-weight:650; letter-spacing:-.01em; margin:0;
+  }
+  .role mark{background:var(--sage-light); color:var(--ink); padding:0 .18em; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+  .role .accent-word{color:var(--accent)}
+  .masthead-meta{display:flex; flex-direction:column; gap:10px}
+  .meta-row{display:flex; justify-content:space-between; gap:16px; padding-top:8px}
+  .meta-row:first-child{padding-top:0}
+  .meta-row dt{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .meta-row dd{margin:0; font-weight:600; font-size:.95rem; text-align:right}
+
+  /* SECTION HEADS */
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding:44px 0 6px;
+  }
+  .section-head h2{
+    margin:0; font-size:clamp(1.9rem, 4.5vw, 3rem); font-weight:850; font-stretch:112%; text-transform:uppercase; letter-spacing:-.01em; line-height:1;
+  }
+  .section-head .mono{color:var(--muted)}
+
+  /* PROFILE */
+  .profile-grid{display:grid; gap:28px; padding:18px 0 8px}
+  @media(min-width:860px){ .profile-grid{grid-template-columns:1.35fr .85fr; gap:48px} }
+  .profile-lead{font-size:1.12rem; line-height:1.65; color:var(--ink-soft); margin:0 0 16px}
+  .profile-lead strong{color:var(--ink)}
+  .profile-grid p{color:var(--ink-soft)}
+  .focus-list{list-style:none; margin:18px 0 0; padding:0}
+  .focus-list li{display:flex; gap:14px; align-items:baseline; padding:12px 0}
+  .focus-list .num{font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--accent); font-weight:600; min-width:28px}
+  .focus-list .label{font-weight:700}
+  .focus-list .desc{color:var(--muted); font-size:.92rem; margin-left:auto; text-align:right; max-width:52%}
+
+  .handles-box{border:2px solid var(--line); background:#171410}
+  .handles-box-head{background:var(--ink); color:var(--paper); padding:12px 16px; display:flex; justify-content:space-between; align-items:center}
+  .handles-box-head .mono{color:var(--paper)}
+  .handles-box-head .mono.dim{color:#6E6656}
+  .handle-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 16px; text-decoration:none; min-height:52px}
+  a.handle-row:hover{background:var(--paper-2)}
+  a.handle-row:hover .handle-value{color:var(--accent-bright)}
+  .handle-platform{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); min-width:86px}
+  .handle-value{font-weight:700; font-size:.96rem; word-break:break-all}
+  .handle-arrow{font-family:"IBM Plex Mono",monospace; color:var(--accent); font-weight:600}
+
+  /* PLATFORMS / PROFILE LINKS */
+  .platforms{margin-top:52px; border:2px solid var(--line); background:#1A1611; color:var(--ink)}
+  .platforms-inner{padding:22px 20px 8px}
+  @media(min-width:768px){ .platforms-inner{padding:26px 28px 12px} }
+  .platforms h2{margin:0 0 4px; color:var(--ink); font-size:1.35rem; font-weight:850; text-transform:uppercase; font-stretch:110%}
+  .platforms p{color:#CFC8B6; margin:0 0 14px; font-size:.95rem; max-width:56ch}
+  .platform-grid{display:grid; grid-template-columns:1fr}
+  @media(min-width:640px){ .platform-grid{grid-template-columns:1fr 1fr} }
+  @media(min-width:960px){ .platform-grid{grid-template-columns:repeat(4,1fr)} }
+  .platform-cell{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:16px 4px; text-decoration:none; min-height:56px;
+  }
+  .platform-cell:hover .platform-name{color:var(--accent-bright)}
+  .platform-name{font-weight:750; font-size:1.02rem}
+  .platform-url{font-family:"IBM Plex Mono",monospace; font-size:.7rem; color:#A79E8A; display:block; margin-top:2px}
+  .platform-arrow{color:var(--accent); font-family:"IBM Plex Mono",monospace; font-weight:600}
+
+  /* FOOTER */
+  footer{padding:34px 0 44px}
+  .footer-grid{display:grid; gap:22px}
+  @media(min-width:820px){ .footer-grid{grid-template-columns:1.2fr 1fr 1fr; gap:36px} }
+  .footer-name{font-weight:900; font-stretch:115%; text-transform:uppercase; font-size:1.5rem; line-height:1; margin:0 0 8px}
+  .footer-grid p{color:var(--muted); font-size:.92rem; margin:0}
+  .footer-col h4{margin:0 0 10px; font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  .footer-col ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+  .footer-col a{text-decoration:none; font-weight:600; font-size:.95rem; padding:7px 0; display:inline-block; min-height:36px}
+  .footer-col a:hover{color:var(--accent-bright); text-decoration:underline; text-underline-offset:3px}
+  .footer-col li span{font-weight:600; font-size:.95rem; padding:7px 0; display:inline-block}
+  .footer-bottom{margin-top:26px; padding-top:16px; display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between}
+  .footer-bottom .mono{color:var(--muted)}
+
+  .reveal{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="wrap topstrip-inner">
+    <div class="mono"><span class="dot"></span><strong>Ajeng</strong> &nbsp;·&nbsp; Personal Profile</div>
+    <nav aria-label="Page">
+      <a href="#profile">Profile</a>
+      <a href="#platforms">Profiles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-eyebrow">
+      <span class="mono">Solo Builder: <strong>Indonesia</strong></span>
+      <span class="mono">Web3 · AI Agents · Games · Film</span>
+    </div>
+
+    <h1 class="name" aria-label="Ajeng Ayu Kusuma Wardani">
+      <span class="line1">Ajeng Ayu</span>
+      <span class="line2">Kusuma</span>
+      <span class="line3">Wardani<span class="amp">.</span></span>
+    </h1>
+
+    <div class="masthead-bottom">
+      <div class="monogram" aria-hidden="true"><span>A<em>K</em></span></div>
+      <p class="role">Solo builder from Indonesia, working across <span class="accent-word">Web3, AI agents, games, and film</span>, designing and building <mark>end to end, on my own</mark>.</p>
+      <dl class="masthead-meta">
+        <div class="meta-row"><dt>Based in</dt><dd>Indonesia</dd></div>
+        <div class="meta-row"><dt>Age</dt><dd>19</dd></div>
+        <div class="meta-row"><dt>Working style</dt><dd>Solo - end to end</dd></div>
+        <div class="meta-row"><dt>Focus</dt><dd>Web3 · AI · Games · Film</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PROFILE -->
+  <section id="profile" aria-labelledby="profile-title">
+    <div class="section-head reveal">
+      <h2 id="profile-title">Profile</h2>
+      <span class="mono">About</span>
+    </div>
+
+    <div class="profile-grid">
+      <div class="reveal">
+        <p class="profile-lead">I’m <strong>Ajeng</strong>, a solo builder from Indonesia who designs, builds, and ships complete work on my own. I like taking an idea from the first sketch to a finished thing people can actually open and use.</p>
+        <p>I work independently, end to end: planning, design, building, and finishing touches are all mine. My interests sit where technology and creativity meet: autonomous agents, on-chain systems, playful daily games, and AI-made film.</p>
+
+        <ul class="focus-list" aria-label="Focus areas">
+          <li><span class="num">a.</span><span class="label">AI Agents</span><span class="desc">Autonomous agents for payments, auctions &amp; trading</span></li>
+          <li><span class="num">b.</span><span class="label">Web3</span><span class="desc">Escrow, vesting, referrals &amp; rollup infrastructure</span></li>
+          <li><span class="num">c.</span><span class="label">Games</span><span class="desc">Daily games built for community platforms</span></li>
+          <li><span class="num">d.</span><span class="label">Film</span><span class="desc">AI short films and creative storytelling</span></li>
+        </ul>
+      </div>
+
+      <div class="handles-box reveal" id="contact" aria-label="Public handles">
+        <div class="handles-box-head">
+          <span class="mono">Find me</span>
+          <span class="mono dim">Public handles</span>
+        </div>
+        <a class="handle-row" href="https://github.com/Ajengayukusu" target="_blank" rel="noopener">
+          <span class="handle-platform">GitHub</span>
+          <span class="handle-value">github.com/Ajengayukusu</span>
+          <span class="handle-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="handle-row" href="https://x.com/06ajengayuKusu1" target="_blank" rel="noopener">
+          <span class="handle-platform">X</span>
+          <span class="handle-value">@06ajengayuKusu1</span>
+          <span class="handle-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="handle-row" href="https://www.instagram.com/ajengayukusu" target="_blank" rel="noopener">
+          <span class="handle-platform">Instagram</span>
+          <span class="handle-value">@ajengayukusu</span>
+          <span class="handle-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="handle-row" href="https://t.me/Eltobrutt" target="_blank" rel="noopener">
+          <span class="handle-platform">Telegram</span>
+          <span class="handle-value">@Eltobrutt</span>
+          <span class="handle-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="handle-row">
+          <span class="handle-platform">Discord</span>
+          <span class="handle-value">rhymepaysyo</span>
+          <span class="handle-arrow" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE LINKS -->
+  <section id="platforms" class="platforms reveal" aria-labelledby="platforms-title">
+    <div class="platforms-inner">
+      <h2 id="platforms-title">My profiles</h2>
+      <p>Find me on these platforms, this page is the single address to put on any profile.</p>
+      <div class="platform-grid">
+        <a class="platform-cell" href="https://devpost.com" target="_blank" rel="noopener"><span><span class="platform-name">Devpost</span><span class="platform-url">devpost.com</span></span><span class="platform-arrow">↗</span></a>
+        <a class="platform-cell" href="https://dorahacks.io" target="_blank" rel="noopener"><span><span class="platform-name">DoraHacks</span><span class="platform-url">dorahacks.io</span></span><span class="platform-arrow">↗</span></a>
+        <a class="platform-cell" href="https://github.com/Ajengayukusu" target="_blank" rel="noopener"><span><span class="platform-name">GitHub</span><span class="platform-url">github.com/Ajengayukusu</span></span><span class="platform-arrow">↗</span></a>
+        <a class="platform-cell" href="https://build.qorechain.io" target="_blank" rel="noopener"><span><span class="platform-name">QoreChain Fest</span><span class="platform-url">build.qorechain.io</span></span><span class="platform-arrow">↗</span></a>
+        <a class="platform-cell" href="https://www.raptors.dev" target="_blank" rel="noopener"><span><span class="platform-name">Hackathon Raptors</span><span class="platform-url">raptors.dev</span></span><span class="platform-arrow">↗</span></a>
+        <a class="platform-cell" href="https://contra.com" target="_blank" rel="noopener"><span><span class="platform-name">Contra</span><span class="platform-url">contra.com</span></span><span class="platform-arrow">↗</span></a>
+        <a class="platform-cell" href="https://www.encode.club" target="_blank" rel="noopener"><span><span class="platform-name">Encode Club</span><span class="platform-url">encode.club</span></span><span class="platform-arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <p class="footer-name">Ajeng Ayu<br>Kusuma Wardani</p>
+        <p>Solo builder from Indonesia: Web3, AI agents, games, and film.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Handles</h4>
+        <ul>
+          <li><a href="https://github.com/Ajengayukusu" target="_blank" rel="noopener">GitHub - Ajengayukusu ↗</a></li>
+          <li><a href="https://x.com/06ajengayuKusu1" target="_blank" rel="noopener">X - @06ajengayuKusu1 ↗</a></li>
+          <li><a href="https://www.instagram.com/ajengayukusu" target="_blank" rel="noopener">Instagram - @ajengayukusu ↗</a></li>
+          <li><a href="https://t.me/Eltobrutt" target="_blank" rel="noopener">Telegram - @Eltobrutt ↗</a></li>
+          <li><span>Discord - rhymepaysyo</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Profiles</h4>
+        <ul>
+          <li><a href="https://devpost.com" target="_blank" rel="noopener">Devpost ↗</a></li>
+          <li><a href="https://dorahacks.io" target="_blank" rel="noopener">DoraHacks ↗</a></li>
+          <li><a href="https://github.com/Ajengayukusu" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://build.qorechain.io" target="_blank" rel="noopener">QoreChain Fest ↗</a></li>
+          <li><a href="https://www.raptors.dev" target="_blank" rel="noopener">Hackathon Raptors ↗</a></li>
+          <li><a href="https://contra.com" target="_blank" rel="noopener">Contra ↗</a></li>
+          <li><a href="https://www.encode.club" target="_blank" rel="noopener">Encode Club ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="mono">© Ajeng Ayu Kusuma Wardani, Indonesia</span>
+      <span class="mono">Personal Profile</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var revealEls = document.querySelectorAll('.reveal');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion || !('IntersectionObserver' in window) || !document.body.animate){
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        try{ e.target.animate([{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}], {duration:550, easing:'ease-out', fill:'none'}); }catch(_){}
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+  revealEls.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
