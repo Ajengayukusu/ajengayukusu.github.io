@@ -78,10 +78,11 @@
     display:grid; gap:20px; padding:26px 0 30px;
   }
   @media(min-width:820px){
-    .masthead-bottom{grid-template-columns:180px 1fr; gap:32px; align-items:start}
+    .masthead-bottom{grid-template-columns:300px 1fr; gap:32px; align-items:start}
   }
   .profile-photo{
-    width:180px; max-width:60vw; height:auto; display:block;
+    width:100%; max-width:300px; height:auto; display:block;
+    aspect-ratio:999/1280; object-fit:cover;
     border:2px solid var(--accent);
     background:var(--paper-2);
   }
