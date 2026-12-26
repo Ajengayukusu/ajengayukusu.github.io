@@ -206,6 +206,13 @@
   @keyframes aur2{from{transform:translate(0,0) rotate(0deg) scale(1.1)}to{transform:translate(-8vw,8vh) rotate(-20deg) scale(.94)}}
   .sparkle-band{position:fixed; inset:0; z-index:0; pointer-events:none; background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 84% 16%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 64% 38%,#FFD1E3 50%,transparent 51%),radial-gradient(2px 2px at 30% 72%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 92% 66%,#C4B5FD 50%,transparent 51%),radial-gradient(2px 2px at 8% 86%,#fff 50%,transparent 51%); animation:twinkle 3.6s ease-in-out infinite alternate}
   @keyframes twinkle{from{opacity:.35}to{opacity:.95}}
+
+  .tab{border:0; cursor:pointer; font-family:"Baloo 2",cursive; font-weight:700; font-size:.95rem; padding:9px 18px; border-radius:999px; background:transparent; color:var(--ink); transition:.2s}
+  .tab:hover{background:#FFE0EA; transform:translateY(-1px)}
+  .tab.active{background:linear-gradient(180deg,#FFA4BC,var(--pink-deep)); color:#fff; box-shadow:0 5px 0 #C73E66}
+  .page.hidden{display:none}
+  .page{animation:pageIn .55s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes pageIn{from{opacity:0; transform:translateY(24px) scale(.985)}to{opacity:1; transform:none}}
   .reveal{opacity:1; transform:none; transition:opacity .6s ease, transform .6s cubic-bezier(.2,1.4,.4,1)} .js .reveal:not(.in){opacity:0; transform:translateY(26px) scale(.98)}
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){
@@ -223,6 +230,13 @@
   @keyframes aur2{from{transform:translate(0,0) rotate(0deg) scale(1.1)}to{transform:translate(-8vw,8vh) rotate(-20deg) scale(.94)}}
   .sparkle-band{position:fixed; inset:0; z-index:0; pointer-events:none; background-image:radial-gradient(2px 2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 84% 16%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 64% 38%,#FFD1E3 50%,transparent 51%),radial-gradient(2px 2px at 30% 72%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 92% 66%,#C4B5FD 50%,transparent 51%),radial-gradient(2px 2px at 8% 86%,#fff 50%,transparent 51%); animation:twinkle 3.6s ease-in-out infinite alternate}
   @keyframes twinkle{from{opacity:.35}to{opacity:.95}}
+
+  .tab{border:0; cursor:pointer; font-family:"Baloo 2",cursive; font-weight:700; font-size:.95rem; padding:9px 18px; border-radius:999px; background:transparent; color:var(--ink); transition:.2s}
+  .tab:hover{background:#FFE0EA; transform:translateY(-1px)}
+  .tab.active{background:linear-gradient(180deg,#FFA4BC,var(--pink-deep)); color:#fff; box-shadow:0 5px 0 #C73E66}
+  .page.hidden{display:none}
+  .page{animation:pageIn .55s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes pageIn{from{opacity:0; transform:translateY(24px) scale(.985)}to{opacity:1; transform:none}}
   .reveal{opacity:1; transform:none}
   }
 </style>
@@ -233,11 +247,11 @@
 <div class="wrap">
   <div class="nav">
     <div class="nav-inner">
-      <span class="logo">Ajeng ♡</span>
+      <span class="logo">Ajeng ♡</span><button class="tab active" data-page="contact" type="button">💌 Contact</button><button class="tab" data-page="portfolio" type="button">🧸 Portfolio</button>
     </div>
   </div>
 
-  <header class="hero">
+  <div class="page" id="page-contact"><header class="hero">
     <div class="orbit" aria-hidden="true">
       <div class="ring"></div><div class="ring ring2"></div><div class="ring ring3"></div>
       <span class="planet" style="top:2%;left:46%">⭐</span>
@@ -282,7 +296,7 @@
       </div>
     </section>
 
-    <section id="portfolio" aria-labelledby="portfolio-title">
+    </div><div class="page hidden" id="page-portfolio"><section id="portfolio" aria-labelledby="portfolio-title">
       <h2 class="sec-title reveal" id="portfolio-title"><span class="bubble" style="background:#E4DEFA">🧸</span> Portfolio</h2>
       <div class="tiles">
         <a class="tile t1 reveal" href="https://ajengayukusu.github.io/muxport/" target="_blank" rel="noopener"><span class="emoji">⚓</span><span class="name">MuxPort</span><span class="url">Stellar · pooled payments ↗</span></a>
@@ -294,7 +308,7 @@
       </div>
     </section>
 
-    <footer>
+    </div><footer>
       <div class="foot-card reveal">
         <p class="big">♡ Ajeng ♡</p>
         <span class="hearts" aria-hidden="true">💗🌸💗</span>
@@ -334,6 +348,18 @@
     stage.addEventListener('pointerleave', function(){ card.style.transform = ''; });
   }
 
+
+  /* two pages: contact and portfolio */
+  var tabs = document.querySelectorAll('.tab');
+  function showPage(name){
+    document.querySelectorAll('.page').forEach(function(pg){ pg.classList.toggle('hidden', pg.id !== 'page-' + name); });
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.page === name); });
+    document.querySelectorAll('#page-' + name + ' .reveal').forEach(function(e){ e.classList.add('in'); });
+    window.scrollTo({top:0, behavior:'smooth'});
+    try{ history.replaceState(null,'','#'+name); }catch(_){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showPage(t.dataset.page); }); });
+  if(location.hash === '#portfolio'){ showPage('portfolio'); }
   /* floating hearts, stars and sparkles background */
   var cv = document.getElementById('bg');
   if(!cv || reduce) return;
