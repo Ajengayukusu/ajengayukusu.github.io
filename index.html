@@ -194,7 +194,7 @@
   .foot-card p{margin:0; color:var(--ink-soft); font-weight:600; font-size:.95rem}
   .hearts{font-size:1.2rem; letter-spacing:.35em; margin-top:10px; animation:wiggle 2.4s ease-in-out infinite; display:inline-block}
 
-  .reveal{opacity:0; transform:translateY(26px) scale(.98); transition:opacity .6s ease, transform .6s cubic-bezier(.2,1.4,.4,1)}
+  .reveal{opacity:1; transform:none; transition:opacity .6s ease, transform .6s cubic-bezier(.2,1.4,.4,1)} .js .reveal:not(.in){opacity:0; transform:translateY(26px) scale(.98)}
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -326,6 +326,7 @@
 
 <script>
 (function(){
+  document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* reveal on scroll */
@@ -338,7 +339,7 @@
         if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
       });
     }, {threshold:.1, rootMargin:'0px 0px -30px 0px'});
-    els.forEach(function(e){ io.observe(e); });
+    els.forEach(function(e){ io.observe(e); }); setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 1500);
   }
 
   /* 3d tilt on photo card */
